@@ -44,7 +44,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 2px solid var(--navy);
       padding: 0.75rem 1.5rem;
@@ -69,8 +69,12 @@
 
     .brand img {
       height: 44px;
-      width: auto;
+      width: 44px;
       object-fit: contain;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 2px;
+      border: 1px solid var(--border);
     }
 
     .brand-text {
@@ -121,7 +125,6 @@
       border-bottom: 4px solid var(--gold-light);
     }
 
-    /* Subtle Mathematical Pattern Background */
     .hero::before {
       content: "∑   π   ζ(s)   0101   RSA   mod p   ∞   λ   ϕ   ≡   √-1   ∑   π   ζ(s)";
       position: absolute;
@@ -162,7 +165,7 @@
       align-items: center;
       justify-content: center;
       background: #ffffff;
-      padding: 0.6rem;
+      padding: 0.55rem;
       border-radius: 50%;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
       border: 3px solid var(--gold-light);
@@ -170,9 +173,24 @@
     }
 
     .hero-logo-wrap img {
-      height: 82px;
-      width: 82px;
+      height: 86px;
+      width: 86px;
       object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .logo-fallback {
+      display: none;
+      height: 86px;
+      width: 86px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      align-items: center;
+      justify-content: center;
     }
 
     .uni-label {
@@ -220,13 +238,13 @@
 
     /* Info Strip */
     .info-bar {
-      max-width: 960px;
+      max-width: 1020px;
       margin: -2.2rem auto 3.5rem;
       padding: 0 1.5rem;
       position: relative;
       z-index: 5;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1rem;
     }
 
@@ -235,7 +253,7 @@
       border: 1px solid var(--border);
       border-top: 3px solid var(--teal);
       border-radius: 10px;
-      padding: 1.25rem;
+      padding: 1.2rem;
       text-align: center;
       box-shadow: var(--shadow);
     }
@@ -264,7 +282,7 @@
 
     .section-header {
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
     }
 
     .section-header h2 {
@@ -288,7 +306,11 @@
       margin: 0 auto;
     }
 
-    /* Talks Grid */
+    /* Featured Keynote alone at top */
+    .keynote-wrap {
+      margin-bottom: 2rem;
+    }
+
     .talks-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -329,6 +351,7 @@
     .talk-card.featured {
       background: linear-gradient(145deg, #fffdf5 0%, #fef9e7 100%);
       border-color: #e6cfa3;
+      padding: 2rem;
     }
 
     .talk-card.featured::before {
@@ -374,6 +397,10 @@
       line-height: 1.45;
       color: var(--navy);
       margin-bottom: 1.15rem;
+    }
+
+    .talk-card.featured .talk-title {
+      font-size: 1.35rem;
     }
 
     .talk-speakers {
@@ -426,7 +453,8 @@
       .hero {
         padding: 3.5rem 1.25rem 4.2rem;
       }
-      .hero-logo-wrap img {
+      .hero-logo-wrap img,
+      .logo-fallback {
         height: 68px;
         width: 68px;
       }
@@ -438,7 +466,11 @@
   <nav>
     <div class="nav-container">
       <a href="#" class="brand">
-        <img src="logo.png" alt="Bilecik Şeyh Edebali Üniversitesi Amblemi">
+        <img
+          src="logo.png"
+          alt="Bilecik Şeyh Edebali Üniversitesi Amblemi"
+          onerror="this.style.display='none';"
+        >
         <div class="brand-text">
           <strong>2. Bilecik Sayılar Teorisi Günü</strong>
           <span>Bilecik Şeyh Edebali Üniversitesi</span>
@@ -454,7 +486,12 @@
   <header class="hero" id="etkinlik">
     <div class="hero-content">
       <div class="hero-logo-wrap">
-        <img src="logo.png" alt="Bilecik Şeyh Edebali Üniversitesi Amblemi">
+        <img
+          src="logo.png"
+          alt="Bilecik Şeyh Edebali Üniversitesi Amblemi"
+          onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';"
+        >
+        <div id="heroFallback" class="logo-fallback">BŞEÜ</div>
       </div>
       <div class="uni-label">Bilecik Şeyh Edebali Üniversitesi • Matematik Bölümü</div>
       <h1>2. Bilecik Sayılar Teorisi Günü</h1>
@@ -469,7 +506,11 @@
   <div class="info-bar">
     <div class="info-card">
       <div class="label">Tarih</div>
-      <div class="value">Yakında Duyurulacak</div>
+      <div class="value">6 Ocak 2027</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Saat</div>
+      <div class="value">10.00–12.00</div>
     </div>
     <div class="info-card">
       <div class="label">Yer</div>
@@ -485,7 +526,23 @@
     <div class="section-header">
       <h2>Konuşmalar ve Konuşmacılar</h2>
       <div class="divider"></div>
-      <p>Etkinlik kapsamında gerçekleştirilecek sunum başlıkları ve konuşmacılar aşağıda listelenmiştir.</p>
+      <p>Davetli konuşma ve etkinlik kapsamında gerçekleştirilecek sunumlar aşağıda yer almaktadır.</p>
+    </div>
+
+    <div class="keynote-wrap">
+      <article class="talk-card featured">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">Davetli Konuşmacı</span>
+            <span class="theme-symbol">★</span>
+          </div>
+          <h3 class="talk-title">X</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacı</span>
+          <strong>Prof. Dr. Seungjae Lee</strong>
+        </div>
+      </article>
     </div>
 
     <div class="talks-grid">
@@ -600,26 +657,12 @@
           <strong>Tuba Ceyda KIRIKOĞLU</strong>
         </div>
       </article>
-
-      <article class="talk-card featured">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Davetli Konuşmacı</span>
-            <span class="theme-symbol">★</span>
-          </div>
-          <h3 class="talk-title">X</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacı</span>
-          <strong>Prof. Dr. Seungjae Lee</strong>
-        </div>
-      </article>
     </div>
   </section>
 
   <footer>
     <div class="footer-title">2. Bilecik Sayılar Teorisi Günü</div>
-    <p>Bilecik Şeyh Edebali Üniversitesi Matematik Bölümü Etkinliği • 2026</p>
+    <p>Bilecik Şeyh Edebali Üniversitesi Matematik Bölümü Etkinliği • 6 Ocak 2027, 10.00–12.00</p>
   </footer>
 
 </body>
