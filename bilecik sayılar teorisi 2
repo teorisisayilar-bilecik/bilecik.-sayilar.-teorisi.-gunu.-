@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Bilecik Sayılar Teorisi Günü | BŞEÜ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f2942;
+      --navy-dark: #091a2b;
+      --gold: #b8860b;
+      --gold-light: #d4af37;
+      --teal: #0e7490;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px -10px rgba(15, 41, 66, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--navy);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-text strong {
+      font-family: 'Merriweather', serif;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    .nav-links a {
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #164e63 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.5rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid var(--gold-light);
+    }
+
+    /* Subtle Mathematical Pattern Background */
+    .hero::before {
+      content: "∑   π   ζ(s)   0101   RSA   mod p   ∞   λ   ϕ   ≡   √-1   ∑   π   ζ(s)";
+      position: absolute;
+      top: 12%;
+      left: -5%;
+      right: -5%;
+      font-family: 'Merriweather', serif;
+      font-size: 2.2rem;
+      color: rgba(255, 255, 255, 0.04);
+      letter-spacing: 1.5rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53";
+      position: absolute;
+      bottom: 10%;
+      left: -5%;
+      right: -5%;
+      font-family: monospace;
+      font-size: 1.4rem;
+      color: rgba(212, 175, 55, 0.07);
+      letter-spacing: 0.6rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 0.6rem;
+      border-radius: 50%;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      border: 3px solid var(--gold-light);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-logo-wrap img {
+      height: 82px;
+      width: 82px;
+      object-fit: contain;
+    }
+
+    .uni-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2rem, 4.6vw, 3.3rem);
+      line-height: 1.25;
+      margin-bottom: 1.2rem;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 1.06rem;
+      color: #e2e8f0;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      font-weight: 300;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--navy-dark);
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #e5c158;
+      transform: translateY(-2px);
+    }
+
+    /* Info Strip */
+    .info-bar {
+      max-width: 960px;
+      margin: -2.2rem auto 3.5rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-card .value {
+      font-size: 0.98rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Section */
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header .divider {
+      width: 70px;
+      height: 3px;
+      background: var(--gold-light);
+      margin: 0.75rem auto 1rem;
+      border-radius: 2px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Talks Grid */
+    .talks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .talk-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(15, 41, 66, 0.04);
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .talk-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--navy);
+      opacity: 0.85;
+    }
+
+    .talk-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(15, 41, 66, 0.12);
+      border-color: #cbd5e1;
+    }
+
+    .talk-card.featured {
+      background: linear-gradient(145deg, #fffdf5 0%, #fef9e7 100%);
+      border-color: #e6cfa3;
+    }
+
+    .talk-card.featured::before {
+      background: var(--gold-light);
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .theme-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: var(--teal);
+    }
+
+    .talk-card.featured .theme-badge {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .theme-symbol {
+      font-family: 'Merriweather', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      opacity: 0.35;
+      user-select: none;
+    }
+
+    .talk-title {
+      font-family: 'Merriweather', serif;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      color: var(--navy);
+      margin-bottom: 1.15rem;
+    }
+
+    .talk-speakers {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .talk-speakers span {
+      display: block;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .talk-speakers strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 3px solid var(--gold-light);
+    }
+
+    footer .footer-title {
+      font-family: 'Merriweather', serif;
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    footer p {
+      font-size: 0.86rem;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 3.5rem 1.25rem 4.2rem;
+      }
+      .hero-logo-wrap img {
+        height: 68px;
+        width: 68px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Bilecik Şeyh Edebali Üniversitesi Amblemi">
+        <div class="brand-text">
+          <strong>2. Bilecik Sayılar Teorisi Günü</strong>
+          <span>Bilecik Şeyh Edebali Üniversitesi</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#etkinlik">Etkinlik</a>
+        <a href="#program">Konuşmalar &amp; Program</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="etkinlik">
+    <div class="hero-content">
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="Bilecik Şeyh Edebali Üniversitesi Amblemi">
+      </div>
+      <div class="uni-label">Bilecik Şeyh Edebali Üniversitesi • Matematik Bölümü</div>
+      <h1>2. Bilecik Sayılar Teorisi Günü</h1>
+      <p>
+        Sayıların gizemli dünyasından kriptolojiye, biçimsel ispatlardan ekonomik endekslere ve
+        Riemann Hipotezi'ne uzanan akademik bir buluşma.
+      </p>
+      <a href="#program" class="btn-primary">Konuşmaları İncele</a>
+    </div>
+  </header>
+
+  <div class="info-bar">
+    <div class="info-card">
+      <div class="label">Tarih</div>
+      <div class="value">Yakında Duyurulacak</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Yer</div>
+      <div class="value">Bilecik Şeyh Edebali Üniversitesi</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Kapsam</div>
+      <div class="value">9 Akademik Sunum</div>
+    </div>
+  </div>
+
+  <section id="program">
+    <div class="section-header">
+      <h2>Konuşmalar ve Konuşmacılar</h2>
+      <div class="divider"></div>
+      <p>Etkinlik kapsamında gerçekleştirilecek sunum başlıkları ve konuşmacılar aşağıda listelenmiştir.</p>
+    </div>
+
+    <div class="talks-grid">
+      <article class="talk-card">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">İkilik Sistem</span>
+            <span class="theme-symbol">0101</span>
+          </div>
+          <h3 class="talk-title">Günlük Hayatta ve Oyunlarda İkilik (Binary) Sistemin Gücü</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacı</span>
+          <strong>Berkay BAHÇIVAN</strong>
+        </div>
+      </article>
+
+      <article class="talk-card">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">Kombinatorik</span>
+            <span class="theme-symbol">J(n,k)</span>
+          </div>
+          <h3 class="talk-title">Josephus Problemi</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacılar</span>
+          <strong>İklim ÖNCÜ &amp; Sena ÇELİK</strong>
+        </div>
+      </article>
+
+      <article class="talk-card">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">Biçimsel İspat</span>
+            <span class="theme-symbol">⊢</span>
+          </div>
+          <h3 class="talk-title">Lean ve Matematiksel İspatlar</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacı</span>
+          <strong>Sıdıka FIRAT</strong>
+        </div>
+      </article>
+
+      <article class="talk-card">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">Uygulamalı Analiz</span>
+            <span class="theme-symbol">⌖</span>
+          </div>
+          <h3 class="talk-title">Sahadaki Görünmez Harita</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacı</span>
+          <strong>Furkan KELEŞ</strong>
+        </div>
+      </article>
+
+      <article class="talk-card">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">Kriptoloji</span>
+            <span class="theme-symbol">mod n</span>
+          </div>
+          <h3 class="talk-title">Kriptoloji ve RSA Şifrelemelerinin Sayılar Teorisindeki Yeri</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacılar</span>
+          <strong>Meliha Nur EFE, Fatma TEKİN &amp; Ceren CANBAZOĞLU</strong>
+        </div>
+      </article>
+
+      <article class="talk-card">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">Hesaplama Tarihi</span>
+            <span class="theme-symbol">算</span>
+          </div>
+          <h3 class="talk-title">Soroban Abaküsü</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacılar</span>
+          <strong>Sümeyye ASLAN &amp; Fatma ORAK</strong>
+        </div>
+      </article>
+
+      <article class="talk-card">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">Analitik Sayılar Teorisi</span>
+            <span class="theme-symbol">ζ(s)</span>
+          </div>
+          <h3 class="talk-title">Riemann Hipotezi: Dünden Bugüne</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacılar</span>
+          <strong>Ceyda TOPBAŞLI &amp; Yunus GÜNEŞ</strong>
+        </div>
+      </article>
+
+      <article class="talk-card">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">Matematik &amp; Ekonomi</span>
+            <span class="theme-symbol">∑</span>
+          </div>
+          <h3 class="talk-title">Endeksler</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacı</span>
+          <strong>Tuba Ceyda KIRIKOĞLU</strong>
+        </div>
+      </article>
+
+      <article class="talk-card featured">
+        <div>
+          <div class="card-top">
+            <span class="theme-badge">Davetli Konuşmacı</span>
+            <span class="theme-symbol">★</span>
+          </div>
+          <h3 class="talk-title">X</h3>
+        </div>
+        <div class="talk-speakers">
+          <span>Konuşmacı</span>
+          <strong>Prof. Dr. Seungjae Lee</strong>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-title">2. Bilecik Sayılar Teorisi Günü</div>
+    <p>Bilecik Şeyh Edebali Üniversitesi Matematik Bölümü Etkinliği • 2026</p>
+  </footer>
+
+</body>
+</html>
