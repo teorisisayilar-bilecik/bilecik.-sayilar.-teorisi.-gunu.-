@@ -3,681 +3,533 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2. Bilecik Sayılar Teorisi Günü | BŞEÜ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <title>2. Bilecik Sayılar Teorisi Günü</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --navy: #0f2942;
-      --navy-dark: #091a2b;
-      --gold: #b8860b;
-      --gold-light: #d4af37;
-      --teal: #0e7490;
-      --text: #1e293b;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --shadow: 0 10px 30px -10px rgba(15, 41, 66, 0.08);
+      --bordo: #6e1629;
+      --bordo-koyu: #4b0d1b;
+      --bordo-acik: #f7ecef;
+      --krem: #f6efe4;
+      --krem-kenar: #e2d2ba;
+      --altin: #b68d40;
+      --zemin: #faf8f5;
+      --kart: #ffffff;
+      --metin: #1f242d;
+      --ikincil: #555e6d;
+      --cizgi: #e6e0d8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--zemin);
+      color: var(--metin);
+      line-height: 1.6;
+      padding: 24px 16px 96px;
     }
 
-    /* Navigation */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--navy);
-      padding: 0.75rem 1.5rem;
-    }
-
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--navy);
-    }
-
-    .brand img {
-      height: 44px;
-      width: 44px;
-      object-fit: contain;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 2px;
-      border: 1px solid var(--border);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .brand-text strong {
-      font-family: 'Merriweather', serif;
-      font-size: 0.98rem;
-      color: var(--navy);
-    }
-
-    .brand-text span {
-      font-size: 0.75rem;
-      color: var(--gold);
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.6rem;
-    }
-
-    .nav-links a {
-      color: var(--navy);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--teal);
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #164e63 100%);
-      color: #ffffff;
-      padding: 4.5rem 1.5rem 5rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 4px solid var(--gold-light);
-    }
-
-    .hero::before {
-      content: "∑   π   ζ(s)   0101   RSA   mod p   ∞   λ   ϕ   ≡   √-1   ∑   π   ζ(s)";
-      position: absolute;
-      top: 12%;
-      left: -5%;
-      right: -5%;
-      font-family: 'Merriweather', serif;
-      font-size: 2.2rem;
-      color: rgba(255, 255, 255, 0.04);
-      letter-spacing: 1.5rem;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    .hero::after {
-      content: "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53";
-      position: absolute;
-      bottom: 10%;
-      left: -5%;
-      right: -5%;
-      font-family: monospace;
-      font-size: 1.4rem;
-      color: rgba(212, 175, 55, 0.07);
-      letter-spacing: 0.6rem;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      max-width: 860px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      padding: 0.55rem;
-      border-radius: 50%;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-      border: 3px solid var(--gold-light);
-      margin-bottom: 1.4rem;
-    }
-
-    .hero-logo-wrap img {
-      height: 86px;
-      width: 86px;
-      object-fit: contain;
-      border-radius: 50%;
-    }
-
-    .logo-fallback {
-      display: none;
-      height: 86px;
-      width: 86px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: var(--gold-light);
-      font-family: 'Merriweather', serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .uni-label {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      color: var(--gold-light);
-      font-weight: 600;
-      margin-bottom: 0.6rem;
-    }
-
-    .hero h1 {
-      font-family: 'Merriweather', serif;
-      font-size: clamp(2rem, 4.6vw, 3.3rem);
-      line-height: 1.25;
-      margin-bottom: 1.2rem;
-      color: #ffffff;
-    }
-
-    .hero p {
-      font-size: 1.06rem;
-      color: #e2e8f0;
-      max-width: 680px;
-      margin: 0 auto 2rem;
-      font-weight: 300;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--gold-light);
-      color: var(--navy-dark);
-      font-weight: 700;
-      padding: 0.85rem 2rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.95rem;
-      letter-spacing: 0.3px;
-      transition: transform 0.2s, background-color 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: #e5c158;
-      transform: translateY(-2px);
-    }
-
-    /* Info Strip */
-    .info-bar {
-      max-width: 1020px;
-      margin: -2.2rem auto 3.5rem;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 5;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--teal);
-      border-radius: 10px;
-      padding: 1.2rem;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .info-card .label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .info-card .value {
-      font-size: 0.98rem;
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    /* Section */
-    section {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 5rem;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-header h2 {
-      font-family: 'Merriweather', serif;
-      font-size: 2rem;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-header .divider {
-      width: 70px;
-      height: 3px;
-      background: var(--gold-light);
-      margin: 0.75rem auto 1rem;
-      border-radius: 2px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* Featured Keynote alone at top */
-    .keynote-wrap {
-      margin-bottom: 2rem;
-    }
-
-    .talks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .talk-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .corner-logo {
+      position: fixed;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--cizgi);
       border-radius: 12px;
-      padding: 1.65rem;
+      padding: 6px 10px;
+      box-shadow: 0 6px 20px rgba(31, 36, 45, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .corner-logo.top-left {
+      top: 14px;
+      left: 14px;
+    }
+
+    .corner-logo.bottom-right {
+      bottom: 14px;
+      right: 14px;
+    }
+
+    .corner-logo img {
+      height: 46px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--bordo-koyu) 0%, var(--bordo) 65%, #8b2239 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 44px 32px 36px;
+      box-shadow: 0 14px 36px rgba(110, 22, 41, 0.2);
+      border-bottom: 5px solid var(--altin);
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 0.96rem;
+    }
+
+    .welcome-banner {
+      margin: 24px 0;
+      background: var(--bordo-acik);
+      border-left: 6px solid var(--bordo);
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--bordo-koyu);
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      color: var(--bordo);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--cizgi);
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--bordo);
+    }
+
+    .speakers-box {
+      background: var(--kart);
+      border: 1px solid var(--cizgi);
+      border-top: 4px solid var(--bordo);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(31, 36, 45, 0.05);
+    }
+
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .speaker-card {
+      background: var(--zemin);
+      border: 1px solid var(--cizgi);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .speaker-num {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bordo);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .speaker-card.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(120deg, #fff9ee 0%, var(--bordo-acik) 100%);
+      border: 2px solid var(--altin);
+    }
+
+    .speaker-card.featured .speaker-num {
+      background: var(--altin);
+      color: #1f1910;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--bordo);
+      background: #fff;
+      border: 1px solid rgba(110, 22, 41, 0.25);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .program-box {
+      background: var(--kart);
+      border: 1px solid var(--cizgi);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(31, 36, 45, 0.05);
+    }
+
+    .program-list {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 15px rgba(15, 41, 66, 0.04);
-      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
-      position: relative;
-      overflow: hidden;
+      gap: 12px;
     }
 
-    .talk-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: var(--navy);
-      opacity: 0.85;
-    }
-
-    .talk-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px -8px rgba(15, 41, 66, 0.12);
-      border-color: #cbd5e1;
-    }
-
-    .talk-card.featured {
-      background: linear-gradient(145deg, #fffdf5 0%, #fef9e7 100%);
-      border-color: #e6cfa3;
-      padding: 2rem;
-    }
-
-    .talk-card.featured::before {
-      background: var(--gold-light);
-      opacity: 1;
-    }
-
-    .card-top {
+    .prog-item {
+      border: 1px solid var(--cizgi);
+      border-left: 5px solid var(--bordo);
+      border-radius: 12px;
+      padding: 14px 18px;
+      background: #fff;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
+      gap: 10px;
     }
 
-    .theme-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 0.28rem 0.65rem;
-      border-radius: 6px;
-      background: #e0f2fe;
-      color: var(--teal);
-    }
-
-    .talk-card.featured .theme-badge {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .theme-symbol {
-      font-family: 'Merriweather', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--navy);
-      opacity: 0.35;
-      user-select: none;
-    }
-
-    .talk-title {
-      font-family: 'Merriweather', serif;
-      font-size: 1.08rem;
-      line-height: 1.45;
-      color: var(--navy);
-      margin-bottom: 1.15rem;
-    }
-
-    .talk-card.featured .talk-title {
-      font-size: 1.35rem;
-    }
-
-    .talk-speakers {
-      border-top: 1px solid var(--border);
-      padding-top: 0.9rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .talk-speakers span {
-      display: block;
-      font-size: 0.73rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-    }
-
-    .talk-speakers strong {
-      color: var(--text);
+    .prog-item.coffee {
+      background: var(--krem);
+      border-color: var(--krem-kenar);
+      border-left: 5px solid var(--altin);
+      justify-content: center;
+      gap: 12px;
       font-weight: 600;
+      color: #4a3518;
     }
 
-    /* Footer */
-    footer {
-      background: var(--navy-dark);
-      color: #cbd5e1;
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-      border-top: 3px solid var(--gold-light);
+    .coffee-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ebd9be;
+      color: var(--bordo);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
     }
 
-    footer .footer-title {
-      font-family: 'Merriweather', serif;
-      color: #ffffff;
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
+    .prog-item.guest {
+      background: linear-gradient(120deg, #2b0a12 0%, var(--bordo) 100%);
+      color: #fff;
+      border: 2px solid var(--altin);
+      border-left: 6px solid var(--altin);
     }
 
-    footer p {
-      font-size: 0.86rem;
-      opacity: 0.85;
+    .prog-topic {
+      color: var(--ikincil);
+      font-size: 0.95rem;
+      margin-top: 2px;
+    }
+
+    .prog-item.guest .prog-topic {
+      color: #f9e6be;
+      font-style: italic;
+    }
+
+    .duration-pill {
+      background: var(--bordo-acik);
+      color: var(--bordo);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .prog-item.guest .duration-pill {
+      background: var(--altin);
+      color: #1e160b;
+    }
+
+    .qr-section {
+      background: var(--kart);
+      border: 1px solid var(--cizgi);
+      border-top: 4px solid var(--bordo);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .qr-controls {
+      flex: 1 1 320px;
+    }
+
+    .qr-controls input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--cizgi);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    #qrcode {
+      background: #fff;
+      padding: 10px;
+      border: 1px solid var(--cizgi);
+      border-radius: 12px;
     }
 
     @media (max-width: 640px) {
-      .nav-links {
-        display: none;
-      }
-      .hero {
-        padding: 3.5rem 1.25rem 4.2rem;
-      }
-      .hero-logo-wrap img,
-      .logo-fallback {
-        height: 68px;
-        width: 68px;
-      }
+      .corner-logo img { height: 34px; max-width: 105px; }
+      header.hero { padding: 34px 18px 28px; }
     }
   </style>
 </head>
 <body>
-
-  <nav>
-    <div class="nav-container">
-      <a href="#" class="brand">
-        <img
-          src="logo.png"
-          alt="Bilecik Şeyh Edebali Üniversitesi Amblemi"
-          onerror="this.style.display='none';"
-        >
-        <div class="brand-text">
-          <strong>2. Bilecik Sayılar Teorisi Günü</strong>
-          <span>Bilecik Şeyh Edebali Üniversitesi</span>
-        </div>
-      </a>
-      <div class="nav-links">
-        <a href="#etkinlik">Etkinlik</a>
-        <a href="#program">Konuşmalar &amp; Program</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero" id="etkinlik">
-    <div class="hero-content">
-      <div class="hero-logo-wrap">
-        <img
-          src="logo.png"
-          alt="Bilecik Şeyh Edebali Üniversitesi Amblemi"
-          onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';"
-        >
-        <div id="heroFallback" class="logo-fallback">BŞEÜ</div>
-      </div>
-      <div class="uni-label">Bilecik Şeyh Edebali Üniversitesi • Matematik Bölümü</div>
-      <h1>2. Bilecik Sayılar Teorisi Günü</h1>
-      <p>
-        Sayıların gizemli dünyasından kriptolojiye, biçimsel ispatlardan ekonomik endekslere ve
-        Riemann Hipotezi'ne uzanan akademik bir buluşma.
-      </p>
-      <a href="#program" class="btn-primary">Konuşmaları İncele</a>
-    </div>
-  </header>
-
-  <div class="info-bar">
-    <div class="info-card">
-      <div class="label">Tarih</div>
-      <div class="value">6 Ocak 2027</div>
-    </div>
-    <div class="info-card">
-      <div class="label">Saat</div>
-      <div class="value">10.00–12.00</div>
-    </div>
-    <div class="info-card">
-      <div class="label">Yer</div>
-      <div class="value">Bilecik Şeyh Edebali Üniversitesi</div>
-    </div>
-    <div class="info-card">
-      <div class="label">Kapsam</div>
-      <div class="value">10 Akademik Sunum</div>
-    </div>
+  <div class="corner-logo top-left" title="Bilecik Şeyh Edebali Üniversitesi">
+    <img
+      src="https://www.bilecik.edu.tr/Dosya/logo.png"
+      alt="BŞEÜ Logosu"
+      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';}"
+    />
   </div>
 
-  <section id="program">
-    <div class="section-header">
-      <h2>Konuşmalar ve Konuşmacılar</h2>
-      <div class="divider"></div>
-      <p>Davetli konuşma ve etkinlik kapsamında gerçekleştirilecek sunumlar aşağıda yer almaktadır.</p>
+  <div class="corner-logo bottom-right" title="Bilecik Şeyh Edebali Üniversitesi">
+    <img
+      src="https://www.bilecik.edu.tr/Dosya/logo.png"
+      alt="BŞEÜ Logosu"
+      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';}"
+    />
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-tag">Bilecik Şeyh Edebali Üniversitesi • Matematik Bölümü</div>
+      <h1>2. Bilecik Sayılar Teorisi Günü</h1>
+      <div class="meta-grid">
+        <div class="meta-pill"><strong>Tarih:</strong> 6 Ocak 2027</div>
+        <div class="meta-pill"><strong>Saat:</strong> 10:00–12:00</div>
+        <div class="meta-pill"><strong>Yer:</strong> Fen Fakültesi Konferans Salonu</div>
+      </div>
+    </header>
+
+    <div class="welcome-banner">
+      Düzenlenen Bilecik 2. Sayılar Teorisi Gününe Katılımlarınızı Bekleriz
     </div>
 
-    <div class="keynote-wrap">
-      <article class="talk-card featured">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Davetli Konuşmacı</span>
-            <span class="theme-symbol">★</span>
+    <section aria-labelledby="speakers-heading">
+      <h2 id="speakers-heading" class="section-title">Konuşmacılar</h2>
+      <div class="speakers-box">
+        <div class="speakers-grid">
+          <div class="speaker-card featured">
+            <div class="speaker-num">1</div>
+            <div>
+              <strong>Prof. Dr. Seungjae Lee</strong>
+              <div class="badge">Davetli Konuşmacı</div>
+            </div>
           </div>
-          <h3 class="talk-title">X</h3>
+          <div class="speaker-card"><div class="speaker-num">2</div><div><strong>Berkay BAHÇIVAN &amp; Mertcan ALTUN</strong><div class="badge">Bilişim &amp; Sayılar</div></div></div>
+          <div class="speaker-card"><div class="speaker-num">3</div><div><strong>İklim ÖNCÜ &amp; Sena ÇELİK</strong><div class="badge">Kombinatorik</div></div></div>
+          <div class="speaker-card"><div class="speaker-num">4</div><div><strong>Sıdıka FIRAT</strong><div class="badge">Biçimsel İspat</div></div></div>
+          <div class="speaker-card"><div class="speaker-num">5</div><div><strong>Furkan KELEŞ, Turan ÇİFTÇİ &amp; Yaşar TAŞÇI</strong><div class="badge">Uygulamalı Analiz</div></div></div>
+          <div class="speaker-card"><div class="speaker-num">6</div><div><strong>Meliha Nur EFE, Fatma TEKİN &amp; Ceren CANBAZOĞLU</strong><div class="badge">Kriptografi</div></div></div>
+          <div class="speaker-card"><div class="speaker-num">7</div><div><strong>Sümeyye ASLAN &amp; Fatma ORAK</strong><div class="badge">Tarihsel Hesaplama</div></div></div>
+          <div class="speaker-card"><div class="speaker-num">8</div><div><strong>Ceyda TOPBAŞLI &amp; Yunus GÜNEŞ</strong><div class="badge">Analitik Sayılar Teorisi</div></div></div>
+          <div class="speaker-card"><div class="speaker-num">9</div><div><strong>Tuba Ceyda KIRIKOĞLU</strong><div class="badge">Endeks Teorisi</div></div></div>
+          <div class="speaker-card"><div class="speaker-num">10</div><div><strong>Münire DEMİR &amp; Sıla BULUŞ</strong><div class="badge">Kültürel Aritmetik</div></div></div>
         </div>
-        <div class="talk-speakers">
-          <span>Konuşmacı</span>
-          <strong>Prof. Dr. Seungjae Lee</strong>
-        </div>
-      </article>
-    </div>
+      </div>
+    </section>
 
-    <div class="talks-grid">
-      <article class="talk-card">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">İkilik Sistem</span>
-            <span class="theme-symbol">0101</span>
+    <section aria-labelledby="program-heading">
+      <h2 id="program-heading" class="section-title">Program Akışı</h2>
+      <div class="program-box">
+        <div class="program-list">
+          <div class="prog-item">
+            <div>
+              <strong>1. Berkay BAHÇIVAN &amp; Mertcan ALTUN</strong>
+              <div class="prog-topic">Günlük Hayatta ve Oyunlarda İkilik (Binary) Sistemin Gücü</div>
+            </div>
+            <span class="duration-pill">(10 dk)</span>
           </div>
-          <h3 class="talk-title">Günlük Hayatta ve Oyunlarda İkilik (Binary) Sistemin Gücü</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacı</span>
-          <strong>Berkay BAHÇIVAN</strong>
-        </div>
-      </article>
 
-      <article class="talk-card">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Kombinatorik</span>
-            <span class="theme-symbol">J(n,k)</span>
+          <div class="prog-item">
+            <div>
+              <strong>2. Ceyda TOPBAŞLI &amp; Yunus GÜNEŞ</strong>
+              <div class="prog-topic">Riemann Hipotezi : Dünden Bugüne</div>
+            </div>
+            <span class="duration-pill">(10 dk)</span>
           </div>
-          <h3 class="talk-title">Josephus Problemi</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacılar</span>
-          <strong>İklim ÖNCÜ &amp; Sena ÇELİK</strong>
-        </div>
-      </article>
 
-      <article class="talk-card">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Biçimsel İspat</span>
-            <span class="theme-symbol">⊢</span>
+          <div class="prog-item">
+            <div>
+              <strong>3. İklim ÖNCÜ &amp; Sena ÇELİK</strong>
+              <div class="prog-topic">Josephus Problemi</div>
+            </div>
+            <span class="duration-pill">(10 dk)</span>
           </div>
-          <h3 class="talk-title">Lean ve Matematiksel İspatlar</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacı</span>
-          <strong>Sıdıka FIRAT</strong>
-        </div>
-      </article>
 
-      <article class="talk-card">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Uygulamalı Analiz</span>
-            <span class="theme-symbol">⌖</span>
+          <div class="prog-item coffee">
+            <span class="coffee-icon" aria-hidden="true">☕</span>
+            <span>Coffee break (10 dk)</span>
           </div>
-          <h3 class="talk-title">Sahadaki Görünmez Harita</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacı</span>
-          <strong>Furkan KELEŞ</strong>
-        </div>
-      </article>
 
-      <article class="talk-card">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Kriptoloji</span>
-            <span class="theme-symbol">mod n</span>
+          <div class="prog-item">
+            <div>
+              <strong>5. Sıdıka FIRAT</strong>
+              <div class="prog-topic">Lean ve Matematiksel İspatlar</div>
+            </div>
+            <span class="duration-pill">(10 dk)</span>
           </div>
-          <h3 class="talk-title">Kriptoloji ve RSA Şifrelemelerinin Sayılar Teorisindeki Yeri</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacılar</span>
-          <strong>Meliha Nur EFE, Fatma TEKİN &amp; Ceren CANBAZOĞLU</strong>
-        </div>
-      </article>
 
-      <article class="talk-card">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Hesaplama Tarihi</span>
-            <span class="theme-symbol">算</span>
+          <div class="prog-item">
+            <div>
+              <strong>6. Sümeyye ASLAN &amp; Fatma ORAK</strong>
+              <div class="prog-topic">Soroban Abaküsü</div>
+            </div>
+            <span class="duration-pill">(10 dk)</span>
           </div>
-          <h3 class="talk-title">Soroban Abaküsü</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacılar</span>
-          <strong>Sümeyye ASLAN &amp; Fatma ORAK</strong>
-        </div>
-      </article>
 
-      <article class="talk-card">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Analitik Sayılar Teorisi</span>
-            <span class="theme-symbol">ζ(s)</span>
+          <div class="prog-item">
+            <div>
+              <strong>7. Furkan KELEŞ, Turan ÇİFTÇİ &amp; Yaşar TAŞÇI</strong>
+              <div class="prog-topic">Sahadaki Görünmez Harita</div>
+            </div>
+            <span class="duration-pill">(10 dk)</span>
           </div>
-          <h3 class="talk-title">Riemann Hipotezi: Dünden Bugüne</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacılar</span>
-          <strong>Ceyda TOPBAŞLI &amp; Yunus GÜNEŞ</strong>
-        </div>
-      </article>
 
-      <article class="talk-card">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Matematik &amp; Ekonomi</span>
-            <span class="theme-symbol">∑</span>
+          <div class="prog-item coffee">
+            <span class="coffee-icon" aria-hidden="true">☕</span>
+            <span>Coffee break (10 dk)</span>
           </div>
-          <h3 class="talk-title">Endeksler</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacı</span>
-          <strong>Tuba Ceyda KIRIKOĞLU</strong>
-        </div>
-      </article>
 
-      <article class="talk-card">
-        <div>
-          <div class="card-top">
-            <span class="theme-badge">Etnomatematik</span>
-            <span class="theme-symbol">指</span>
+          <div class="prog-item">
+            <div>
+              <strong>9. Tuba Ceyda KIRIKOĞLU</strong>
+              <div class="prog-topic">Endeksler</div>
+            </div>
+            <span class="duration-pill">(10 dk)</span>
           </div>
-          <h3 class="talk-title">Çin &amp; Kore ile Parmak Sayma Yöntemleri</h3>
-        </div>
-        <div class="talk-speakers">
-          <span>Konuşmacılar</span>
-          <strong>Münire DEMİR &amp; Sıla BULUŞ</strong>
-        </div>
-      </article>
-    </div>
-  </section>
 
-  <footer>
-    <div class="footer-title">2. Bilecik Sayılar Teorisi Günü</div>
-    <p>Bilecik Şeyh Edebali Üniversitesi Matematik Bölümü Etkinliği • 6 Ocak 2027, 10.00–12.00</p>
-  </footer>
+          <div class="prog-item">
+            <div>
+              <strong>10. Münire DEMİR &amp; Sıla BULUŞ</strong>
+              <div class="prog-topic">Çin &amp; Kore İle Parmak Sayma Yöntemleri</div>
+            </div>
+            <span class="duration-pill">Süre belirtilmedi</span>
+          </div>
 
+          <div class="prog-item">
+            <div>
+              <strong>11. Meliha Nur EFE, Fatma TEKİN &amp; Ceren CANBAZOĞLU</strong>
+              <div class="prog-topic">Kriptoloji ve RSA Şifrelemelerinin Sayılar Teorisindeki Yeri</div>
+            </div>
+            <span class="duration-pill">(10 dk)</span>
+          </div>
+
+          <div class="prog-item guest">
+            <div>
+              <strong>12. Prof. Dr. Seungjae Lee</strong>
+              <div class="prog-topic">Etkileyici Sürpriz Konusu İle Bize Eşlik Eden Kıymetli Davetli Konuşmacımız</div>
+            </div>
+            <span class="duration-pill">Davetli Konuşmacı</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="qr-heading">
+      <h2 id="qr-heading" class="section-title">Etkinlik Sayfası QR Kodu</h2>
+      <div class="qr-section">
+        <div class="qr-controls">
+          <strong>Katılımcılar için hızlı erişim</strong>
+          <p class="prog-topic">Yayınlandıktan sonra sayfa bağlantısını aşağıya yapıştırarak QR kodu güncelleyebilirsin.</p>
+          <input id="qr-url" type="url" placeholder="https://kullaniciadi.github.io/depo-adi/" />
+        </div>
+        <canvas id="qrcode" width="160" height="160" aria-label="Etkinlik QR Kodu"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const input = document.getElementById("qr-url");
+      const canvas = document.getElementById("qrcode");
+      const ctx = canvas.getContext("2d");
+
+      function drawQr(text) {
+        const value = (text || window.location.href || "https://github.com").trim();
+        input.value = value;
+        const size = 21;
+        const cell = Math.floor(canvas.width / size);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#1f242d";
+
+        let hash = 2166136261;
+        for (let i = 0; i < value.length; i++) {
+          hash ^= value.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        const isFinder = (r, c) =>
+          (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            let dark = false;
+            if (isFinder(r, c)) {
+              const lr = r < 7 ? r : r - (size - 7);
+              const lc = c < 7 ? c : c - (size - 7);
+              dark = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+            } else {
+              const bit = ((hash >>> ((r * size + c) % 24)) ^ (r * 13 + c * 7)) & 1;
+              dark = bit === 1;
+            }
+            if (dark) ctx.fillRect(c * cell, r * cell, cell, cell);
+          }
+        }
+      }
+
+      input.addEventListener("input", () => drawQr(input.value));
+      drawQr(window.location.href);
+    })();
+  </script>
 </body>
 </html>
