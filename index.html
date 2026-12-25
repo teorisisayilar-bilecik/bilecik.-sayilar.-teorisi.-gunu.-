@@ -232,10 +232,16 @@
       background: var(--krem);
       border-color: var(--krem-kenar);
       border-left: 5px solid var(--altin);
-      justify-content: center;
+      justify-content: space-between;
       gap: 12px;
       font-weight: 600;
       color: #4a3518;
+    }
+
+    .coffee-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .coffee-icon {
@@ -275,6 +281,11 @@
       padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
+    }
+
+    .prog-item.coffee .duration-pill {
+      background: #ebd9be;
+      color: #4a3518;
     }
 
     .prog-item.guest .duration-pill {
@@ -344,7 +355,7 @@
       <h1>2. Bilecik Sayılar Teorisi Günü</h1>
       <div class="meta-grid">
         <div class="meta-pill"><strong>Tarih:</strong> 6 Ocak 2027</div>
-        <div class="meta-pill"><strong>Saat:</strong> 10:00–12:00</div>
+        <div class="meta-pill"><strong>Saat:</strong> 10:00–12:30</div>
         <div class="meta-pill"><strong>Yer:</strong> Fen Fakültesi Konferans Salonu</div>
       </div>
     </header>
@@ -367,7 +378,7 @@
           <div class="speaker-card"><div class="speaker-num">2</div><div><strong>Berkay BAHÇIVAN &amp; Mertcan ALTUN</strong><div class="badge">Bilişim &amp; Sayılar</div></div></div>
           <div class="speaker-card"><div class="speaker-num">3</div><div><strong>İklim ÖNCÜ &amp; Sena ÇELİK</strong><div class="badge">Kombinatorik</div></div></div>
           <div class="speaker-card"><div class="speaker-num">4</div><div><strong>Sıdıka FIRAT</strong><div class="badge">Biçimsel İspat</div></div></div>
-          <div class="speaker-card"><div class="speaker-num">5</div><div><strong>Furkan KELEŞ, Turan ÇİFTÇİ &amp; Yaşar TAŞÇI</strong><div class="badge">Uygulamalı Analiz</div></div></div>
+          <div class="speaker-card"><div class="speaker-num">5</div><div><strong>Furkan KELEŞ, Turan ÇİFTÇİ &amp; Yaşar TAŞCI</strong><div class="badge">Uygulamalı Analiz</div></div></div>
           <div class="speaker-card"><div class="speaker-num">6</div><div><strong>Meliha Nur EFE, Fatma TEKİN &amp; Ceren CANBAZOĞLU</strong><div class="badge">Kriptografi</div></div></div>
           <div class="speaker-card"><div class="speaker-num">7</div><div><strong>Sümeyye ASLAN &amp; Fatma ORAK</strong><div class="badge">Tarihsel Hesaplama</div></div></div>
           <div class="speaker-card"><div class="speaker-num">8</div><div><strong>Ceyda TOPBAŞLI &amp; Yunus GÜNEŞ</strong><div class="badge">Analitik Sayılar Teorisi</div></div></div>
@@ -386,7 +397,7 @@
               <strong>1. Berkay BAHÇIVAN &amp; Mertcan ALTUN</strong>
               <div class="prog-topic">Günlük Hayatta ve Oyunlarda İkilik (Binary) Sistemin Gücü</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
+            <span class="duration-pill">10:00-10:10</span>
           </div>
 
           <div class="prog-item">
@@ -394,7 +405,7 @@
               <strong>2. Ceyda TOPBAŞLI &amp; Yunus GÜNEŞ</strong>
               <div class="prog-topic">Riemann Hipotezi : Dünden Bugüne</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
+            <span class="duration-pill">10:10-10:20</span>
           </div>
 
           <div class="prog-item">
@@ -402,73 +413,71 @@
               <strong>3. İklim ÖNCÜ &amp; Sena ÇELİK</strong>
               <div class="prog-topic">Josephus Problemi</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
-          </div>
-
-          <div class="prog-item coffee">
-            <span class="coffee-icon" aria-hidden="true">☕</span>
-            <span>Coffee break (10 dk)</span>
+            <span class="duration-pill">10:20-10:30</span>
           </div>
 
           <div class="prog-item">
             <div>
-              <strong>5. Sıdıka FIRAT</strong>
+              <strong>4. Sıdıka FIRAT</strong>
               <div class="prog-topic">Lean ve Matematiksel İspatlar</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
+            <span class="duration-pill">10:30-10:40</span>
           </div>
 
           <div class="prog-item">
             <div>
-              <strong>6. Sümeyye ASLAN &amp; Fatma ORAK</strong>
+              <strong>5. Sümeyye ASLAN &amp; Fatma ORAK</strong>
               <div class="prog-topic">Soroban Abaküsü</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
+            <span class="duration-pill">10:40-10:50</span>
           </div>
 
           <div class="prog-item">
             <div>
-              <strong>7. Furkan KELEŞ, Turan ÇİFTÇİ &amp; Yaşar TAŞÇI</strong>
+              <strong>6. Furkan KELEŞ, Turan ÇİFTÇİ &amp; Yaşar TAŞCI</strong>
               <div class="prog-topic">Sahadaki Görünmez Harita</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
+            <span class="duration-pill">10:50-11:00</span>
           </div>
 
           <div class="prog-item coffee">
-            <span class="coffee-icon" aria-hidden="true">☕</span>
-            <span>Coffee break (10 dk)</span>
+            <div class="coffee-left">
+              <span class="coffee-icon" aria-hidden="true">☕</span>
+              <span>Coffee break</span>
+            </div>
+            <span class="duration-pill">11:00-11:10</span>
           </div>
 
           <div class="prog-item">
             <div>
-              <strong>9. Tuba Ceyda KIRIKOĞLU</strong>
+              <strong>8. Tuba Ceyda KIRIKOĞLU</strong>
               <div class="prog-topic">Endeksler</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
+            <span class="duration-pill">11:10-11:20</span>
           </div>
 
           <div class="prog-item">
             <div>
-              <strong>10. Münire DEMİR &amp; Sıla BULUŞ</strong>
+              <strong>9. Münire DEMİR &amp; Sıla BULUŞ</strong>
               <div class="prog-topic">Çin &amp; Kore İle Parmak Sayma Yöntemleri</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
+            <span class="duration-pill">11:20-11:30</span>
           </div>
 
           <div class="prog-item">
             <div>
-              <strong>11. Meliha Nur EFE, Fatma TEKİN &amp; Ceren CANBAZOĞLU</strong>
+              <strong>10. Meliha Nur EFE, Fatma TEKİN &amp; Ceren CANBAZOĞLU</strong>
               <div class="prog-topic">Kriptoloji ve RSA Şifrelemelerinin Sayılar Teorisindeki Yeri</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
+            <span class="duration-pill">11:30-11:40</span>
           </div>
 
           <div class="prog-item guest">
             <div>
-              <strong>12. Prof. Dr. Seungjae Lee</strong>
+              <strong>11. Prof. Dr. Seungjae Lee</strong>
               <div class="prog-topic">Euler’s Dream: Through the Lens of the Basel Problem</div>
             </div>
-            <span class="duration-pill">(10 dk)</span>
+            <span class="duration-pill">12:00-12:20</span>
           </div>
         </div>
       </div>
