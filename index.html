@@ -116,6 +116,26 @@
       font-size: 1.08rem;
       font-weight: 600;
       color: var(--bordo-koyu);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flags-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flag-svg {
+      width: 34px;
+      height: 23px;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: block;
     }
 
     section {
@@ -182,11 +202,18 @@
       grid-column: 1 / -1;
       background: linear-gradient(120deg, #fff9ee 0%, var(--bordo-acik) 100%);
       border: 2px solid var(--altin);
+      align-items: center;
     }
 
     .speaker-card.featured .speaker-num {
       background: var(--altin);
       color: #1f1910;
+    }
+
+    .speaker-affil {
+      color: var(--ikincil);
+      font-size: 0.94rem;
+      margin-top: 2px;
     }
 
     .badge {
@@ -271,6 +298,10 @@
     .prog-item.guest .prog-topic {
       color: #f9e6be;
       font-style: italic;
+    }
+
+    .prog-item.guest .speaker-affil {
+      color: #f3e5cc;
     }
 
     .duration-pill {
@@ -361,7 +392,40 @@
     </header>
 
     <div class="welcome-banner">
-      Düzenlenen Bilecik 2. Sayılar Teorisi Gününe Katılımlarınızı Bekleriz
+      <span>Düzenlenen Bilecik 2. Sayılar Teorisi Gününe Katılımlarınızı Bekleriz</span>
+      <span class="flags-row" aria-label="Türkiye ve Güney Kore bayrakları">
+        <svg class="flag-svg" viewBox="0 0 120 80" role="img" aria-label="Türkiye Bayrağı">
+          <rect width="120" height="80" fill="#e30a17" />
+          <circle cx="44" cy="40" r="20" fill="#ffffff" />
+          <circle cx="49" cy="40" r="16" fill="#e30a17" />
+          <polygon points="73,40 61,44 68,34 68,46 61,36" fill="#ffffff" />
+        </svg>
+        <svg class="flag-svg" viewBox="0 0 120 80" role="img" aria-label="Güney Kore Bayrağı">
+          <rect width="120" height="80" fill="#ffffff" />
+          <circle cx="60" cy="40" r="18" fill="#cd2e3a" />
+          <path d="M42,40 A18,18 0 0,0 78,40 A9,9 0 0,1 60,40 A9,9 0 0,0 42,40 Z" fill="#0047a0" />
+          <g stroke="#000000" stroke-width="3" transform="translate(26,20) rotate(-33.7)">
+            <line x1="-8" y1="-4" x2="8" y2="-4" />
+            <line x1="-8" y1="0" x2="8" y2="0" />
+            <line x1="-8" y1="4" x2="8" y2="4" />
+          </g>
+          <g stroke="#000000" stroke-width="3" transform="translate(94,60) rotate(-33.7)">
+            <line x1="-8" y1="-4" x2="-1" y2="-4" /><line x1="1" y1="-4" x2="8" y2="-4" />
+            <line x1="-8" y1="0" x2="-1" y2="0" /><line x1="1" y1="0" x2="8" y2="0" />
+            <line x1="-8" y1="4" x2="-1" y2="4" /><line x1="1" y1="4" x2="8" y2="4" />
+          </g>
+          <g stroke="#000000" stroke-width="3" transform="translate(94,20) rotate(33.7)">
+            <line x1="-8" y1="-4" x2="8" y2="-4" />
+            <line x1="-8" y1="0" x2="-1" y2="0" /><line x1="1" y1="0" x2="8" y2="0" />
+            <line x1="-8" y1="4" x2="8" y2="4" />
+          </g>
+          <g stroke="#000000" stroke-width="3" transform="translate(26,60) rotate(33.7)">
+            <line x1="-8" y1="-4" x2="-1" y2="-4" /><line x1="1" y1="-4" x2="8" y2="-4" />
+            <line x1="-8" y1="0" x2="8" y2="0" />
+            <line x1="-8" y1="4" x2="-1" y2="4" /><line x1="1" y1="4" x2="8" y2="4" />
+          </g>
+        </svg>
+      </span>
     </div>
 
     <section aria-labelledby="speakers-heading">
@@ -370,10 +434,24 @@
         <div class="speakers-grid">
           <div class="speaker-card featured">
             <div class="speaker-num">1</div>
-            <div>
+            <div style="flex: 1;">
               <strong>Prof. Dr. Seungjae Lee</strong>
+              <div class="speaker-affil">Kyungpook National University, Güney Kore</div>
               <div class="badge">Davetli Konuşmacı</div>
             </div>
+            <span class="flags-row" aria-label="Güney Kore ve Türkiye bayrakları">
+              <svg class="flag-svg" viewBox="0 0 120 80" role="img" aria-label="Güney Kore Bayrağı">
+                <rect width="120" height="80" fill="#ffffff" />
+                <circle cx="60" cy="40" r="18" fill="#cd2e3a" />
+                <path d="M42,40 A18,18 0 0,0 78,40 A9,9 0 0,1 60,40 A9,9 0 0,0 42,40 Z" fill="#0047a0" />
+              </svg>
+              <svg class="flag-svg" viewBox="0 0 120 80" role="img" aria-label="Türkiye Bayrağı">
+                <rect width="120" height="80" fill="#e30a17" />
+                <circle cx="44" cy="40" r="20" fill="#ffffff" />
+                <circle cx="49" cy="40" r="16" fill="#e30a17" />
+                <polygon points="73,40 61,44 68,34 68,46 61,36" fill="#ffffff" />
+              </svg>
+            </span>
           </div>
           <div class="speaker-card"><div class="speaker-num">2</div><div><strong>Berkay BAHÇIVAN &amp; Mertcan ALTUN</strong><div class="badge">Bilişim &amp; Sayılar</div></div></div>
           <div class="speaker-card"><div class="speaker-num">3</div><div><strong>İklim ÖNCÜ &amp; Sena ÇELİK</strong><div class="badge">Kombinatorik</div></div></div>
@@ -475,6 +553,7 @@
           <div class="prog-item guest">
             <div>
               <strong>11. Prof. Dr. Seungjae Lee</strong>
+              <div class="speaker-affil">Kyungpook National University, Güney Kore</div>
               <div class="prog-topic">Euler’s Dream: Through the Lens of the Basel Problem</div>
             </div>
             <span class="duration-pill">11:40-12:00</span>
